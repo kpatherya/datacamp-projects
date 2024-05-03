@@ -32,6 +32,6 @@ In-depth descriptions have been included within each of the notebooks.
 
 ## Colab
 
-There's no need to clone this repo and work on it locally. Instead, feel free to read through the work and implement it yourself on Google Colab. For people like me who are just getting started, you can set-up a Python dev environment directly from your web browser. Simple!
+There's no need to clone this repo and work locally. Instead, feel free to read through the work and implement it yourself on [Google Colab](https://research.google.com/colaboratory/). For people like me who are just getting started, you can set-up a Python dev environment directly from your web browser. Simple!
 
 > _Gradatim Ferociter_: Step by Step, Ferociously.
