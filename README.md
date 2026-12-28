@@ -1,37 +1,67 @@
-# Data Science Projects Repository
+# DataCamp machine learning projects
 
-The projects included within the repository have been meticulously curated by [Datacamp](https://www.datacamp.com/blog/machine-learning-projects-for-all-levels). I've been using their notebooks as a guide, covering applications from predictive analytics using Random Forests to developing AI-powered chatbots with Transformers -- connecting theoretical knowledge to real-world scenarios.
+My notebooks for six guided projects from
+[DataCamp](https://www.datacamp.com/blog/machine-learning-projects-for-all-levels)
+and Kaggle, from classification with scikit-learn to time-series analysis.
+Each notebook explains its steps inline.
 
-In-depth descriptions have been included within each of the notebooks.
+| Folder | Task | Source |
+| --- | --- | --- |
+| [`01-classification-song-genre`](01-classification-song-genre/song-genre-notebook.ipynb) | Classify songs as rock or hip-hop | [DataCamp project 449](https://app.datacamp.com/learn/projects/449) |
+| [`02-hotel-booking-demand`](02-hotel-booking-demand/hotel-notebook.ipynb) | Predict hotel booking cancellations | [DataCamp dataset](https://www.datacamp.com/workspace/datasets/dataset-python-hotel-booking-demand) |
+| [`03-credit-card-approval`](03-credit-card-approval/credit-card-notebook.ipynb) | Predict credit card approval | [DataCamp project 558](https://app.datacamp.com/learn/projects/558) |
+| [`04-loan-approval-predictor`](04-loan-approval-predictor/loan-notebook.ipynb) | Predict loan approval | [DataCamp dataset](https://www.datacamp.com/workspace/datasets/dataset-python-loans) |
+| [`05-grocery-time-series`](05-grocery-time-series/store-sales.ipynb) | Time-series analysis of store sales | [Kaggle competition](https://www.kaggle.com/competitions/store-sales-time-series-forecasting) |
+| [`06-blood-donor-prediction`](06-blood-donor-prediction/give-life.ipynb) | Predict whether a donor gives blood in a time window | [DataCamp project 646](https://app.datacamp.com/learn/projects/646) |
 
-## List of Projects
+## Install
 
-* **`01-classification-song-genre`** --> classifying songs as either rock or hip-hop 
-    * [Link](https://github.com/kpath1999/datacamp-projects/tree/main/01-classification-song-genre/song-genre-notebook.ipynb) to my notebook,
-    * [Credit](https://app.datacamp.com/learn/projects/449) to the original creators
+Tested with Python 3.11 on Linux. The CSV datasets are stored with Git LFS, so
+install Git LFS before cloning; otherwise the CSV files are small pointer files
+and the notebooks fail to load them.
 
-* **`02-hotel-booking-demand`** --> predicting whether a hotel booking will be cancelled or not 
-    * [Link](https://github.com/kpath1999/datacamp-projects/tree/main/02-hotel-booking-demand/hotel-notebook.ipynb) to my notebook,
-    * [Credit](https://www.datacamp.com/workspace/datasets/dataset-python-hotel-booking-demand) to the original creators
+```bash
+git lfs install
+git clone https://github.com/kpatherya/datacamp-projects.git
+cd datacamp-projects
+git lfs pull            # only needed if the repo was cloned before `git lfs install`
 
-* **`03-credit-card-approval`** --> predicting whether a credit card application would be approved or not
-    * [Link](https://github.com/kpath1999/datacamp-projects/tree/main/03-credit-card-approval/credit-card-notebook.ipynb) to my notebook,
-    * [Credit](https://app.datacamp.com/learn/projects/558) to the original creators
+python3.11 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
 
-* **`04-loan-approval-predictor`** --> predicting whether a loan application would be approved or not
-    * [Link](https://github.com/kpath1999/datacamp-projects/tree/main/04-loan-approval-predictor/loan-notebook.ipynb) to my notebook,
-    * [Credit](https://www.datacamp.com/workspace/datasets/dataset-python-loans) to the original creators
+The pins matter: the notebooks rely on pandas and NumPy behaviour from before
+their 2.0 releases.
 
-* **`05-grocery-time-series`** --> using time series analysis on store sales data
-    * [Link](https://github.com/kpath1999/datacamp-projects/tree/main/05-grocery-time-series/store-sales.ipynb) to my notebook,
-    * [Credit](https://www.kaggle.com/competitions/store-sales-time-series-forecasting/code?competitionId=29781&sortBy=voteCount&language=Python) to the original creators
+## Run
 
-* **`06-blood-donor-prediction`** --> predicting whether a donor will give blood during a given time window
-    * [Link](https://github.com/kpath1999/datacamp-projects/tree/main/06-blood-donor-prediction/give-life.ipynb) to my notebook,
-    * [Credit](https://app.datacamp.com/learn/projects/646) to the original creators
+Each notebook reads its data from `datasets/` relative to its own folder, so
+run it from that folder:
 
-## Colab
+```bash
+cd 03-credit-card-approval
+jupyter nbconvert --to notebook --execute --output executed.ipynb credit-card-notebook.ipynb
+```
 
-There's no need to clone this repo and work locally. Instead, feel free to read through the work and implement it yourself on [Google Colab](https://research.google.com/colaboratory/). For people like me who are just getting started, you can set-up a Python dev environment directly from your web browser. Simple!
+Verified on CPU with the pinned versions:
 
-> _Gradatim Ferociter_: Step by Step, Ferociously.
+- `03-credit-card-approval` runs top to bottom and reproduces the committed
+  output (test accuracy 1.0, confusion matrix `[[103 0] [0 125]]`).
+- `06-blood-donor-prediction` runs top to bottom.
+
+Not verified: notebooks 01, 02, 04 and 05, because their CSV files are in Git
+LFS and could not be downloaded on the test machine.
+
+Note on `03-credit-card-approval`: the accuracy of 1.0 comes from label
+leakage. `pd.get_dummies` turns the target column into two indicator columns,
+and only the last one is split off as the label, so the other one stays in the
+features.
+
+## Layout
+
+```text
+NN-project-name/
+  <notebook>.ipynb
+  datasets/          Input data (CSV files tracked with Git LFS)
+```
